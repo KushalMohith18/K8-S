@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-selector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      severity: critical
+  template:
+    metadata:
+      labels:
+        app: nginx
+        severity: critical
+    spec:
+      nodeSelector:
+        node-type: critical-node
+      containers:
+      - name: node-selector
+        image: nginx:latest
+        ports:
+        - containerPort: 80
